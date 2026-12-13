@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZedWise landing page</title><link rel="icon" href="data:image/svg+xml,<svg width='34' height='34' viewBox='0 0 32 32' xmlns='http://www.w3.org/2000/svg'><rect width='32' height='32' rx='7.2' fill='%232b3a8c'/><circle cx='16' cy='16.6' r='9.9' fill='%23c95a12' opacity='.55'/><circle cx='16' cy='16' r='9.9' fill='%23ff8a3d'/><circle cx='16' cy='16' r='8' fill='none' stroke='%23ffb27f' stroke-width='.6'/><path d='M12.4 12.5H19.6L12.4 19.5H19.6' stroke='%231b2048' stroke-width='2.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<meta name="claude:search" content="Marketing landing page for ZedWise, a budgeting app with the tagline Plan Smart. Spend Less. Save More. It shows a phone mock-up of a sample budget, the features, a five-step how-it-works guide, the how-to video, a Download for Android button with install steps, and an Install the web app button that opens the key-protected ZedWise web app for iPhone, iPad, Mac and Windows. Deep indigo with lavender and orange accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e1126);--ink:light-dark(#1b2048,#e8eaf7);--mute:light-dark(#4e5370,#b0b5d3);
+--brand:#2b3a8c;--deep:light-dark(#2b3a8c,#222d6e);--mint:light-dark(#eceefb,#191f42);--line:light-dark(#dcdff0,#2c3360);
+--card:light-dark(#ffffff,#161b38);--acc:#ff8a3d;--red:light-dark(#a53030,#ff8c8c);--ok:light-dark(#2b3a8c,#a9b4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,Aptos,'Segoe UI',Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:auto;padding-inline:clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.btn.primary{background:var(--acc);color:#2a1300}
+.btn.ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
+.btn.solid{background:var(--brand);color:#fff}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;text-decoration:none}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:600;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline}
+nav .btn{min-height:44px;padding:8px 16px}
+@media(max-width:720px){.links{display:none}nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{background:var(--deep);color:#fff;padding:clamp(40px,6vw,80px) 0 clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800;letter-spacing:-.02em;line-height:1.02}
+.hero .lede{font-size:clamp(17px,1.6vw,20px);margin:22px 0 30px;max-width:34em;color:#e6e9fb}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;color:#d3d8f5;font-size:15px}
+.facts b{display:block;color:#fff;font-size:28px;line-height:1.1}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* phone mock-up */
+.phone{justify-self:center;width:min(100%,390px);background:#141a40;border-radius:38px;padding:12px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.screen{background:#f4f5fb;color:#1b2048;border-radius:28px;overflow:hidden;font-size:14px}
+.screen header{background:#2b3a8c;color:#fff;padding:14px 16px}
+.screen header b{font-size:18px;display:block}
+.screen .body{padding:12px}
+.scard{background:#fff;border:1px solid #dcdff0;border-radius:12px;padding:12px;margin-bottom:10px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.metric{background:#eceefb;border-radius:9px;padding:8px 10px;font-size:12px}
+.metric strong{display:block;font-size:16px}
+.bar{margin:8px 0}
+.bar .row{display:flex;justify-content:space-between;font-size:12px}
+.track{height:10px;background:#e6e8f2;border-radius:20px;overflow:hidden;margin-top:4px}
+.fill{height:100%;border-radius:20px}
+.irow{display:grid;grid-template-columns:minmax(0,1.6fr) 1fr 1fr;gap:6px;padding:6px 0;border-top:1px solid #e5e7f1;font-size:12px}
+.irow span:not(:first-child){text-align:right}
+.g{color:#2b3a8c;font-weight:700}.r{color:#a53030;font-weight:700}
+.note{font-size:13px;color:#d3d8f5;text-align:center;margin-top:10px}
+
+/* sections */
+section{padding:clamp(56px,8vw,104px) 0}
+.intro{max-width:40em;margin:14px 0 40px;color:var(--mute);font-size:17px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.feat svg{width:44px;height:44px;padding:10px;border-radius:12px;background:var(--mint);color:var(--brand);margin-bottom:14px}
+:root[data-theme=dark] .feat svg{color:#a9b4ff}
+.feat p{color:var(--mute);margin-top:8px}
+
+.how{background:var(--mint)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{position:relative;padding-top:58px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px}
+.steps li::after{content:"";position:absolute;top:21px;left:52px;right:-8px;height:2px;background:var(--line)}
+.steps li:last-child::after{display:none}
+.steps p{color:var(--mute);margin-top:6px;font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{padding:0 0 0 62px;min-height:44px}.steps li::after{display:none}}
+
+.video{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.player{aspect-ratio:16/9;border-radius:20px;background:var(--deep);display:grid;place-items:center;color:#fff;text-align:center;padding:20px;position:relative;overflow:hidden}
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.play{width:76px;height:76px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin:0 auto 14px}
+.vidmsg{position:absolute;inset:auto 0 0 0;margin:0;padding:10px 14px;background:rgba(0,0,0,.7);color:#fff;font-size:14px}
+.player small{color:#d3d8f5;font-size:14px}
+@media(max-width:860px){.video{grid-template-columns:minmax(0,1fr)}}
+
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;border-top:3px solid var(--brand);padding-top:32px}
+.trust b{display:block;font-size:clamp(34px,4vw,48px);color:var(--brand);line-height:1.05}
+:root[data-theme=dark] .trust b{color:#a9b4ff}
+.trust p{color:var(--mute);margin-top:6px}
+
+.final{background:var(--deep);color:#fff;text-align:center}
+.final h2{max-width:16em;margin:auto}
+.final p{color:#e6e9fb;margin:16px auto 30px;max-width:34em;font-size:18px}
+.final .cta{justify-content:center}
+.android{background:var(--mint)}
+.droid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.droid .intro{margin-bottom:24px}
+.meta{margin-top:12px;color:var(--mute);font-size:15px}
+.install{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
+.install ol{margin:12px 0 0;padding-left:22px}.install li{margin:8px 0}
+.install .small{margin-top:14px;color:var(--mute);font-size:14px}
+@media(max-width:860px){.droid{grid-template-columns:minmax(0,1fr)}}
+.webapp{background:var(--card)}
+.webapp .devices{list-style:none;padding:0;margin:12px 0 0}
+.webapp .devices li{margin:0;padding:12px 0;border-top:1px solid var(--line)}
+.webapp .devices li:first-child{border-top:0;padding-top:4px}
+.webapp .devices b.dev{display:block;margin-bottom:2px}
+.webapp .keynote{margin-top:18px;background:var(--mint);border-radius:14px;padding:14px 16px;font-size:15px}
+.final .cta .btn.ghost{color:#fff;border-color:rgba(255,255,255,.55)}
+footer{background:#1c2563;color:#d3d8f5;padding:26px 0;font-size:14px}
+footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .feat svg{color:#a9b4ff}:root:not([data-theme=light]) .trust b{color:#a9b4ff}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.2" fill="#2b3a8c"/><circle cx="16" cy="16.6" r="9.9" fill="#c95a12" opacity=".55"/><circle cx="16" cy="16" r="9.9" fill="#ff8a3d"/><circle cx="16" cy="16" r="8" fill="none" stroke="#ffb27f" stroke-width=".6"/><path d="M12.4 12.5H19.6L12.4 19.5H19.6" stroke="#1b2048" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>ZedWise</a>
+    <div class="links"><a href="#features">Features</a><a href="#how">How it works</a><a href="#video">Watch the guide</a><a href="#android">Android app</a><a href="#webapp">iPhone &amp; computer</a></div>
+    <a class="btn primary" href="ZedWise.apk">Download for Android</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Plan smart. Spend less. Save more.</h1>
+      <p class="lede">ZedWise turns your shopping list into a budget. Write down what you expect to pay, record what you actually paid, and see exactly where your money went and how much you saved.</p>
+      <div class="cta">
+        <a class="btn primary" href="ZedWise.apk"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 18a1 1 0 0 0 1 1h1v3h2v-3h4v3h2v-3h1a1 1 0 0 0 1-1V8H6zM3.5 8A1.5 1.5 0 0 0 2 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 3.5 8m17 0A1.5 1.5 0 0 0 19 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 20.5 8M15.5 2.8l1.3-1.3-.7-.7-1.5 1.5A6 6 0 0 0 12 1.8a6 6 0 0 0-2.6.5L7.9.8l-.7.7 1.3 1.3A5.5 5.5 0 0 0 6 7h12a5.5 5.5 0 0 0-2.5-4.2M10 5H9V4h1zm5 0h-1V4h1z"/></svg>Download for Android</a>
+        <a class="btn ghost" href="#webapp">Use on iPhone or computer</a>
+      </div>
+      <div class="facts">
+        <span><b>11</b>countries and currencies built in</span>
+        <span><b>5 steps</b>from list to savings</span>
+              </div>
+    </div>
+    <div>
+      <div class="phone" aria-label="ZedWise app showing statistics for a sample grocery budget">
+        <div class="screen">
+          <header><b>ZedWise</b>Budget statistics</header>
+          <div class="body">
+            <div class="scard">
+              <h3 style="font-size:16px">December groceries</h3>
+              <span style="color:#565b78;font-size:12px">Groceries • ZMW • Completed</span>
+              <div class="metrics" id="metrics"></div>
+              <p class="g" id="verdict" style="margin-top:10px;font-size:13px"></p>
+            </div>
+            <div class="scard" id="bars"><b>Budget comparison</b></div>
+            <div class="scard" id="items"><b>Item by item</b></div>
+          </div>
+        </div>
+      </div>
+      <p class="note">Sample budget for illustration</p>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <h2>Everything you need to stay on budget</h2>
+    <p class="intro">ZedWise is built for real shopping trips, events and projects, where prices change between planning and paying.</p>
+    <div class="features" id="featList"></div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>From shopping list to savings in five steps</h2>
+    <p class="intro">No account, no setup. Install the app on your phone or computer and you're budgeting in under a minute.</p>
+    <ol class="steps" id="stepList"></ol>
+  </div>
+</section>
+
+<section id="video">
+  <div class="wrap video">
+    <div>
+      <h2>Watch ZedWise in action</h2>
+      <p class="intro" style="margin-bottom:24px">A short walk-through of creating a budget, entering actual prices and reading your savings statistics, plus duplicating a budget and backing up. The same video is built into the app, in the How to use tab.</p>
+      <a class="btn solid" href="#android">Get the Android app</a>
+    </div>
+    <div class="player" id="player">
+      <video id="vid" src="ZedWise_How_To_Video.mp4" poster="ZedWise_Video_Poster.jpg" controls preload="metadata" playsinline aria-label="How to use ZedWise, video walk-through"></video>
+      <p id="vidMsg" class="vidmsg" hidden>The video couldn't load here. It plays when ZedWise_How_To_Video.mp4 is kept in the same folder as this page.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap trust" id="trust"></div>
+</section>
+
+<section class="android" id="android">
+  <div class="wrap droid">
+    <div>
+      <h2>ZedWise for Android</h2>
+      <p class="intro">The full app, installed on your phone with its own home-screen icon. It works offline and includes the how-to video.</p>
+      <a class="btn primary" href="ZedWise.apk"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 18a1 1 0 0 0 1 1h1v3h2v-3h4v3h2v-3h1a1 1 0 0 0 1-1V8H6zM3.5 8A1.5 1.5 0 0 0 2 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 3.5 8m17 0A1.5 1.5 0 0 0 19 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 20.5 8M15.5 2.8l1.3-1.3-.7-.7-1.5 1.5A6 6 0 0 0 12 1.8a6 6 0 0 0-2.6.5L7.9.8l-.7.7 1.3 1.3A5.5 5.5 0 0 0 6 7h12a5.5 5.5 0 0 0-2.5-4.2M10 5H9V4h1zm5 0h-1V4h1z"/></svg>Download for Android</a>
+      <p class="meta">Version 1.11 • Android 5.0 or newer • 4.6 MB</p>
+      <p class="meta" id="apkMissing" hidden>The download works once this page is hosted next to ZedWise.apk. In this preview, the APK isn't attached.</p>
+    </div>
+    <div class="install">
+      <h3>How to install</h3>
+      <ol>
+        <li>On your Android phone, tap <b>Download for Android</b> and wait for ZedWise.apk to finish downloading.</li>
+        <li>Open the file from your notifications or your Downloads folder.</li>
+        <li>If Android asks, allow Chrome or your Files app to <b>install unknown apps</b>, then go back.</li>
+        <li>Tap <b>Install</b>, then <b>Open</b>.</li>
+      </ol>
+      <p class="small">ZedWise isn't on Google Play, so it's installed directly from this file and Android may show a warning about apps from unknown sources. Your budgets stay on your phone. Use Settings to save a backup and restore it on another phone.</p>
+    </div>
+  </div>
+</section>
+
+<section class="webapp" id="webapp">
+  <div class="wrap droid">
+    <div>
+      <h2>ZedWise on iPhone, iPad and computers</h2>
+      <p class="intro">Install the ZedWise web app straight from this page. It runs on iPhone, iPad, Mac, Windows and Android, gets its own icon, and works offline after the first open. It includes the how-to video too.</p>
+      <a class="btn primary" href="app/index.html"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Install the web app</a>
+      <p class="meta">Version 1.9 • iPhone, iPad, Mac, Windows and Android • Licence key required</p>
+      <p class="meta" id="appMissing" hidden>The web app opens once this page is hosted with its app folder beside it.</p>
+      <p class="keynote"><b>You'll need your licence key.</b> ZedWise asks for it the first time it opens. No internet on your phone? The key screen shows a Phone ID: send it to the person who sold you ZedWise and they'll send back an unlock code.</p>
+    </div>
+    <div class="install">
+      <h3>How to install</h3>
+      <ul class="devices">
+        <li><b class="dev">iPhone and iPad</b>Open this page in Safari and tap <b>Install the web app</b>. Tap <b>Share</b> (on iOS 26, tap <b>⋯</b> first), then <b>Add to Home Screen</b>, keep <b>Open as Web App</b> on, and tap <b>Add</b>.</li>
+        <li><b class="dev">Android</b>In Chrome, tap <b>Install the web app</b>, then <b>Install ZedWise</b> when it appears, or open the <b>⋮</b> menu and choose <b>Add to Home screen</b>. You can also use the <a href="#android">Android app</a>.</li>
+        <li><b class="dev">Windows and Mac</b>In Chrome or Edge, open the web app and click the install icon at the right of the address bar, or open the menu and choose <b>Install ZedWise</b>. In Safari on a Mac, choose <b>File</b>, then <b>Add to Dock</b>.</li>
+        <li><b class="dev">Then</b>Open ZedWise from your Home Screen, Dock or app list and enter your licence key once.</li>
+      </ul>
+      <p class="small">Your budgets are stored in the app on your own device. Save a backup in Settings now and then, especially on iPhone and iPad.</p>
+    </div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Your next shopping trip could be your cheapest yet</h2>
+    <p>Plan it in ZedWise, track every price, and watch your savings add up budget after budget.</p>
+    <div class="cta"><a class="btn primary" href="ZedWise.apk"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 18a1 1 0 0 0 1 1h1v3h2v-3h4v3h2v-3h1a1 1 0 0 0 1-1V8H6zM3.5 8A1.5 1.5 0 0 0 2 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 3.5 8m17 0A1.5 1.5 0 0 0 19 9.5v7a1.5 1.5 0 0 0 3 0v-7A1.5 1.5 0 0 0 20.5 8M15.5 2.8l1.3-1.3-.7-.7-1.5 1.5A6 6 0 0 0 12 1.8a6 6 0 0 0-2.6.5L7.9.8l-.7.7 1.3 1.3A5.5 5.5 0 0 0 6 7h12a5.5 5.5 0 0 0-2.5-4.2M10 5H9V4h1zm5 0h-1V4h1z"/></svg>Download for Android</a><a class="btn ghost" href="app/index.html">Install on iPhone or computer</a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><span>ZedWise. Plan Smart. Spend Less. Save More.</span><span>Your budgets are stored in the app on your own device.</span></div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const fmt=n=>'ZMW '+n.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+// sample budget
+const items=[['Mealie meal 25kg',2,210,198],['Cooking oil 5L',1,185,199],['Sugar 2kg',2,52,48],['Rice 5kg',1,140,135],['Bread',6,28,28]];
+const limit=1100;
+const assumed=items.reduce((a,i)=>a+i[1]*i[2],0), actual=items.reduce((a,i)=>a+i[1]*i[3],0), diff=assumed-actual;
+$('metrics').innerHTML=[['Assumed total',fmt(assumed)],['Actual spending',fmt(actual)],['Remaining from limit',fmt(limit-actual)],['Items purchased','5 / 5']]
+  .map(([l,v])=>`<div class="metric">${l}<strong>${v}</strong></div>`).join('');
+$('verdict').textContent=`Under assumed budget by ${fmt(diff)} (${(100*diff/assumed).toFixed(1)}%)`;
+const max=Math.max(assumed,actual,limit);
+$('bars').innerHTML+=[['Assumed total',assumed,'#2b3a8c'],['Actual spending',actual,'#138a8a'],['Spending limit',limit,'#b77a24']]
+  .map(([l,v,c])=>`<div class="bar"><div class="row"><span>${l}</span><b>${fmt(v)}</b></div><div class="track"><div class="fill" style="width:${100*v/max}%;background:${c}"></div></div></div>`).join('');
+$('items').innerHTML+=`<div class="irow" style="border:0;color:#565b78"><span>Item</span><span>Actual</span><span>Difference</span></div>`+
+  items.map(([n,q,a,p])=>{const d=q*(a-p);return `<div class="irow"><span>${n}</span><span>${fmt(q*p)}</span><span class="${d>=0?'g':'r'}">${d>=0?'+':'−'}${fmt(Math.abs(d)).replace('ZMW ','')}</span></div>`}).join('');
+
+// features
+const ic={
+ list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
+ tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4 16V5a2 2 0 0 1 2-2h11"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+ lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+ check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9.5"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/>'
+};
+const feats=[
+ ['list','Plan before you buy','List every item with its quantity and the price you expect to pay. Add an optional spending limit and ZedWise shows what remains.'],
+ ['tag','Record real prices','At the till, enter what you actually paid. Each item shows its assumed total, actual total and difference, and anything that cost more than planned is flagged in red.'],
+ ['check','Buy less, still done','Bought fewer units than planned? The item still counts as complete, and the savings are worked out on the units you actually bought.'],
+ ['plus','Catch the extras','Forgot something on the list? Add it as an unplanned item so every kwacha you spend is counted.'],
+ ['chart','See your savings','Clear bars compare assumed, actual and limit totals, with an item-by-item table showing exactly where you saved or overspent.'],
+ ['copy','Reuse last month\'s list','Duplicate any budget in one tap. Your planned items carry over and purchases reset, ready for the next shop.'],
+ ['globe','Works in your currency','Zambia, South Africa, Botswana, Malawi, Kenya, Nigeria, the US, UK, Euro area, India and Australia, or any currency code you enter. Change it anytime in Settings.'],
+ ['help','Help built in','The How to use tab has the walk-through video and a step-by-step guide, right inside the app.'],
+ ['share','Share a PDF report','Turn any budget into a neat PDF with the summary, every item and what you saved or overspent. Send it through WhatsApp, email or any app on your phone, or save it.'],
+ ['lock','Private by design','No account and no sign-up. Budgets live on your device, and you can save a backup to your phone and restore it anytime.']
+];
+$('featList').innerHTML=feats.map(([i,t,d])=>`<article class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic[i]}</svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+// steps
+const steps=[
+ ['Pick your country','Choose your country and ZedWise sets the currency. You can change it later in Settings.'],
+ ['Create a budget','Give it a name, a category, a date and an optional spending limit.'],
+ ['Add your items','Enter each item, the quantity and the price you expect to pay.'],
+ ['Shop and record','Enter the actual price and quantity as you buy. Bought fewer than planned? The item still counts as done.'],
+ ['Check your savings','Open My Savings to see what you saved, item by item.']
+];
+$('stepList').innerHTML=steps.map(([t,d])=>`<li><h3>${t}</h3><p>${d}</p></li>`).join('');
+
+// hide broken APK links where the file isn't beside the page
+if(location.protocol!=='file:')fetch('ZedWise.apk',{method:'HEAD'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{
+  document.querySelectorAll('a[href="ZedWise.apk"]').forEach(a=>a.href='#android');
+  $('apkMissing').hidden=false;
+});
+
+// web app: show a note if the app folder isn't beside the page
+{let framed=true;try{framed=window.self!==window.top}catch(e){}
+if(framed){$('appMissing').textContent='This is a preview. Installing works once the ZedWise website is online, but you can still open and try the app here.';$('appMissing').hidden=false}}
+if(location.protocol!=='file:')fetch('app/manifest.webmanifest',{method:'HEAD'}).then(r=>{if(!r.ok)throw 0}).catch(()=>{$('appMissing').hidden=false});
+
+// video: if the direct file can't play (some hosts and phones refuse partial downloads), load it whole and play from memory
+{
+  const v=$('vid');let retried=false;
+  const fail=()=>{$('vidMsg').hidden=false};
+  v.addEventListener('error',()=>{
+    if(retried||location.protocol==='file:')return fail();
+    retried=true;
+    fetch('ZedWise_How_To_Video.mp4').then(r=>{if(!r.ok)throw 0;return r.blob()})
+      .then(b=>{v.src=URL.createObjectURL(new Blob([b],{type:'video/mp4'}));v.load()})
+      .catch(fail);
+  });
+}
+
+// trust band
+$('trust').innerHTML=[
+ ['13 categories','Groceries, events, travel, school, construction, business, vehicle and more.'],
+ ['0 accounts','Install the app and start. Nothing to register, nothing to remember.'],
+ ['1 tap backup','Save all your budgets to your phone and restore them in the app on any device.']
+].map(([b,p])=>`<div><b>${b}</b><p>${p}</p></div>`).join('');
+}
+</script>
+</body>
+</html>

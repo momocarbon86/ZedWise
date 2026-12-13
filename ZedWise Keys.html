@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1b2048">
+<title>ZedWise Keys</title>
+<meta name="claude:search" content="A private licence key dispenser for the ZedWise budgeting app. The seller types a buyer's name and phone, gets a random key from a pool of ten million, and sends it by WhatsApp, SMS or copy. It keeps a searchable sent log and makes one-phone unlock codes. Indigo and orange mobile app layout with a bottom tab bar.">
+
+<style>
+:root{--ink:#1b2048;--indigo:#2b3a8c;--lav:#eceefb;--bg:#f4f5fb;--line:#dfe2f1;--muted:#5b6190;--orange:#ff8a3d;--good:#11693e;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Aptos,'Segoe UI',Roboto,system-ui,-apple-system,Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{background:linear-gradient(150deg,#1b2048,#2b3a8c);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 18px 54px}
+.brand{display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto;font-weight:800;font-size:21px}
+.brand small{display:block;font-size:12.5px;font-weight:650;color:#c9cef0;letter-spacing:.02em}
+.brand .pill{margin-left:auto;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700}
+main{max-width:640px;margin:-40px auto 0;padding:0 14px calc(96px + env(safe-area-inset-bottom))}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:#fff;border-radius:14px;padding:11px 12px;box-shadow:0 8px 22px -16px rgba(27,32,72,.5)}
+.stat b{display:block;font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--muted);font-weight:650}
+.card{background:#fff;border-radius:18px;padding:18px;margin:0 0 12px;box-shadow:0 10px 26px -18px rgba(27,32,72,.45)}
+h2{font-size:19px;margin:0 0 4px;font-weight:800}h3{font-size:15.5px;margin:0 0 6px;font-weight:750}
+p{margin:0 0 10px;font-size:14.5px;line-height:1.45;color:#3f4575}
+label{display:block;font-weight:650;font-size:13.5px;margin:10px 0 4px}
+input,textarea,select{display:block;width:100%;min-height:46px;padding:10px 13px;border:1.5px solid #cfd3e8;border-radius:12px;background:#fbfbfe;font:inherit;font-size:16px;color:var(--ink)}
+textarea{min-height:110px;resize:vertical;line-height:1.4}
+input:focus,textarea:focus{outline:none;border-color:var(--indigo);box-shadow:0 0 0 4px rgba(43,58,140,.14)}
+input.mono{font:700 18px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button,a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:10px 14px;border:0;border-radius:12px;background:var(--indigo);color:#fff;font:700 15px Aptos,'Segoe UI',Roboto,system-ui,sans-serif;cursor:pointer;width:100%}
+button.big{min-height:54px;font-size:16.5px;background:linear-gradient(135deg,#ff8a3d,#f06a1a);color:#1b2048}
+button.alt{background:var(--lav);color:#232f73}
+.wa{background:#1f9d55!important;color:#fff!important}.sms{background:#2b3a8c!important;color:#fff!important}
+.small{width:auto;min-height:36px;padding:6px 12px;font-size:13.5px}
+button.danger{background:#fdecea;color:var(--bad)}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.keybox{margin:14px 0 4px;border-radius:16px;background:var(--lav);padding:16px;text-align:center}
+.keybox .k{font:800 clamp(17px,5.2vw,28px) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em;white-space:nowrap;overflow-x:auto;user-select:all}
+.keybox .n{font-size:13px;color:var(--muted);font-weight:650;margin-top:4px}
+.msg{min-height:20px;font-size:14px;font-weight:650;margin:8px 0 0}.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+.hide{display:none!important}
+.log{list-style:none;margin:8px 0 0;padding:0}
+.log li{border-top:1px solid var(--line);padding:11px 0;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center}
+.log .who{font-weight:750}.log .when{font-size:12.5px;color:var(--muted)}
+.log .kk{grid-column:1/-1;font:700 14.5px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.03em;color:#232f73}
+.tag{font-size:11.5px;font-weight:750;border-radius:99px;padding:3px 8px;background:var(--lav);color:#232f73}
+.tag.code{background:#fff1e7;color:#a84a06}
+.note{background:#fff8f1;border:1px solid #ffd9bd;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#6b3a10;line-height:1.45}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:none;color:var(--muted);flex-direction:column;gap:2px;min-height:52px;font-size:12px;padding:4px}
+nav button svg{width:23px;height:23px}
+nav button[aria-current="page"]{color:var(--indigo);background:var(--lav)}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);opacity:0;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:650;transition:.25s;pointer-events:none;max-width:92vw;z-index:9}
+#toast.show{opacity:1;transform:translateX(-50%)}
+#ask{position:fixed;inset:0;background:rgba(27,32,72,.45);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+#ask .card{max-width:380px;width:100%}
+</style></head>
+<body>
+<header><div class="brand">
+<svg width="38" height="38" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7.2" fill="#2b3a8c"/><circle cx="16" cy="16.6" r="9.9" fill="#c95a12" opacity=".55"/><circle cx="16" cy="16" r="9.9" fill="#ff8a3d"/><path d="M12.4 12.5H19.6L12.4 19.5H19.6" stroke="#1b2048" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div>ZedWise Keys<small>Licence keys for your buyers</small></div><span class="pill">Private</span></div></header>
+<main>
+<div class="stats"><div class="stat"><b id="stSent">0</b><span>Keys sent</span></div><div class="stat"><b id="stLeft">Unlimited</b><span>Keys left</span></div><div class="stat"><b id="stCodes">0</b><span>Phone codes</span></div></div>
+
+<section id="v-send">
+<div class="card"><h2>Send a key</h2><p>Keys never run out: each one is picked at random from over a trillion, and this app never gives the same key out twice.</p>
+<label for="buyer">Buyer's name</label><input id="buyer" autocomplete="off" placeholder="e.g. Mutale Banda">
+<label for="phone">Buyer's phone number (for WhatsApp or SMS)</label><input id="phone" type="tel" autocomplete="off" placeholder="e.g. +260 97 123 4567">
+<div style="height:12px"></div><button class="big" id="getKey">🔑 Get a random key</button>
+<div id="keyOut" class="hide"><div class="keybox"><div class="k" id="keyText"></div><div class="n" id="keyNum"></div></div>
+<div class="actions"><a class="btn wa" id="kWa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sms" id="kSms" href="#" target="_blank" rel="noopener">SMS</a><button class="alt" id="kCopy">Copy message</button><button class="alt" id="kShare">Share…</button></div></div>
+<p id="sendMsg" class="msg" role="status"></p></div>
+<div class="card"><h3>Want it locked to one phone?</h3><p>Use <b>Phone code</b> at the bottom instead. The buyer sends you their Phone ID and the code you send back works on that phone only.</p></div>
+</section>
+
+<section id="v-code" class="hide">
+<div class="card"><h2>Unlock code for one phone</h2><p>The buyer opens ZedWise and sends you the Phone ID shown on the activation screen. The code you send back works only on that phone, so it can't be passed on.</p>
+<label for="cBuyer">Buyer's name</label><input id="cBuyer" autocomplete="off" placeholder="e.g. Mutale Banda">
+<label for="cPhone">Buyer's phone number (optional)</label><input id="cPhone" type="tel" autocomplete="off">
+<label for="phoneId">Phone ID (8 letters and numbers)</label><input id="phoneId" class="mono" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX">
+<div style="height:12px"></div><button class="big" id="getCode">Make unlock code</button>
+<div id="codeOut" class="hide"><div class="keybox"><div class="k" id="codeText"></div><div class="n" id="codeFor"></div></div>
+<div class="actions"><a class="btn wa" id="cWa" href="#" target="_blank" rel="noopener">WhatsApp</a><a class="btn sms" id="cSms" href="#" target="_blank" rel="noopener">SMS</a><button class="alt" id="cCopy">Copy message</button><button class="alt" id="cShare">Share…</button></div></div>
+<p id="codeMsg" class="msg" role="status"></p></div>
+</section>
+
+<section id="v-log" class="hide">
+<div class="card"><h2>Sent log</h2><p>Everything you've sent, newest first. Back it up now and then: if this app's data is cleared, the log is gone (the keys still work).</p>
+<p id="syncNote" class="msg" style="margin-top:0;color:#5b6190">Saved on this device.</p>
+<input id="q" type="search" placeholder="Search name, phone or key">
+<ul class="log" id="log"></ul><p id="logEmpty" class="msg">Nothing sent yet.</p></div>
+<div class="card"><h3>Backup</h3><div class="actions"><button class="alt" id="bSave">Save backup</button><button class="alt" id="bLoad">Restore backup</button><button class="alt" id="bCsv">Export log (CSV)</button><button class="alt" id="bShare">Share backup</button></div>
+<input type="file" id="bFile" accept="application/json,.json" class="hide"><p id="bMsg" class="msg" role="status"></p></div>
+</section>
+
+<section id="v-more" class="hide">
+<div class="card"><h2>Check a key</h2><p>Paste a key or an unlock code to see if it's real and who you sent it to.</p>
+<input id="chk" class="mono" autocomplete="off" spellcheck="false" placeholder="ZW-XXXX-XXXX-XXXX-XXXX"><div style="height:8px"></div><button id="chkBtn">Check</button><p id="chkMsg" class="msg" role="status"></p></div>
+<div class="card"><h3>Message to the buyer</h3><p>{key} is replaced by the key or code, {name} by the buyer's name.</p>
+<label for="tplKey">When sending a key</label><textarea id="tplKey"></textarea>
+<label for="tplCode">When sending a phone unlock code</label><textarea id="tplCode"></textarea>
+<div class="actions"><button id="tplSave">Save messages</button><button class="alt" id="tplReset">Reset to default</button></div><p id="tplMsg" class="msg" role="status"></p></div>
+<div class="card"><h3>Export keys as a file</h3><p>Writes keys by number into a text file, one per line. There are 1,099,511,627,776 of them, so export a range of up to 1,000,000 at a time.</p>
+<div class="row"><div><label for="exFrom">From key number</label><input id="exFrom" type="number" min="1" max="1099511627776" value="1"></div><div><label for="exTo">To key number</label><input id="exTo" type="number" min="1" max="1099511627776" value="1000"></div></div>
+<div style="height:10px"></div><button class="alt" id="exBtn">Export keys</button><p id="exMsg" class="msg" role="status"></p></div>
+<div class="card"><h3>Good to know</h3><p class="note">Keys are unlimited in practice: there are 1,099,511,627,776 of them, so sending one every second would take about 35,000 years to use them up. (A computer can't make a truly endless list, so this is the next best thing.) Keys you sent earlier in the shorter ZW-XXXX-XXXX-XXXX form keep working.<br><br>A key works offline on any phone, so a buyer who shares their key could unlock someone else's phone. Send keys only to buyers, and use a <b>Phone code</b> when you want the strongest protection. Keep this app to yourself: never share it or its link.</p></div>
+</section>
+</main>
+
+<nav aria-label="Sections">
+<button data-v="send" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M15 8l2 2"/></svg>Send key</button>
+<button data-v="code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>Phone code</button>
+<button data-v="log"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Sent log</button>
+<button data-v="more"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>More</button>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="ask" class="hide"><div class="card"><p id="askQ" style="font-weight:650;color:#1b2048"></p><div class="actions"><button id="askYes">Yes</button><button class="alt" id="askNo">Cancel</button></div></div></div>
+
+<script>(function(){
+'use strict';
+var OFFKEY='f2614cad403d1091c34254709ca37ff07216745d743e7185c7cf47e143d4ac18',POOL=10000000,POOL2=1099511627776,T32=4294967296,AL='0123456789ABCDEFGHJKMNPQRSTVWXYZ',A=window.ZedWiseAndroid,LOGK='zwkeys_log_v1',TPLK='zwkeys_tpl_v1',
+$=function(i){return document.getElementById(i)};
+var DEF={key:'Hi {name}, thank you for buying ZedWise! 🎉\n\nYour licence key: {key}\n\nOpen ZedWise, type the key and tap Activate. No internet needed. Please keep this key private.',
+code:'Hi {name}, thank you for buying ZedWise! 🎉\n\nYour unlock code: {key}\n\nOn the ZedWise activation screen, type it under "Unlock with a code from the seller" and tap Unlock. It works only on your phone.'};
+// ---- SHA-256 / HMAC (same as the ZedWise app's licence screen) ----
+var K=[1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],W=new Int32Array(64);
+function sha256(b){var H=[1779033703,3144134277,1013904242,2773480762,1359893119,2600822924,528734635,1541459225],l=b.length,n=((l+9+63)>>6)<<6,m=new Uint8Array(n),w=W,i,j;
+m.set(b);m[l]=128;var bits=l*8;for(i=0;i<4;i++)m[n-1-i]=(bits>>>(8*i))&255;m[n-5]=Math.floor(bits/4294967296)&255;
+for(i=0;i<n;i+=64){for(j=0;j<16;j++)w[j]=(m[i+4*j]<<24)|(m[i+4*j+1]<<16)|(m[i+4*j+2]<<8)|m[i+4*j+3];
+for(j=16;j<64;j++){var x=w[j-15],y=w[j-2];w[j]=(((x>>>7|x<<25)^(x>>>18|x<<14)^(x>>>3))+w[j-7]+((y>>>17|y<<15)^(y>>>19|y<<13)^(y>>>10))+w[j-16])|0}
+var a=H[0],c=H[1],d=H[2],e=H[3],f=H[4],g=H[5],h=H[6],k=H[7];
+for(j=0;j<64;j++){var t1=(k+((f>>>6|f<<26)^(f>>>11|f<<21)^(f>>>25|f<<7))+((f&g)^(~f&h))+K[j]+w[j])|0,t2=(((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+((a&c)^(a&d)^(c&d)))|0;k=h;h=g;g=f;f=(e+t1)|0;e=d;d=c;c=a;a=(t1+t2)|0}
+H[0]=(H[0]+a)|0;H[1]=(H[1]+c)|0;H[2]=(H[2]+d)|0;H[3]=(H[3]+e)|0;H[4]=(H[4]+f)|0;H[5]=(H[5]+g)|0;H[6]=(H[6]+h)|0;H[7]=(H[7]+k)|0}
+var o=new Uint8Array(32);for(i=0;i<8;i++){o[4*i]=H[i]>>>24;o[4*i+1]=(H[i]>>>16)&255;o[4*i+2]=(H[i]>>>8)&255;o[4*i+3]=H[i]&255}return o}
+function utf8(s){return new TextEncoder().encode(s)}
+function cat(a,b){var r=new Uint8Array(a.length+b.length);r.set(a);r.set(b,a.length);return r}
+var KEYB=(function(h){var r=new Uint8Array(32);for(var i=0;i<32;i++)r[i]=parseInt(h.substr(2*i,2),16);return r})(OFFKEY),IP=new Uint8Array(64),OP=new Uint8Array(64);
+for(var z=0;z<64;z++){IP[z]=(KEYB[z]||0)^54;OP[z]=(KEYB[z]||0)^92}
+function hmac(msg){return sha256(cat(OP,sha256(cat(IP,msg))))}
+function b32(bytes,len){var out='',buf=0,bits=0,i;for(i=0;i<bytes.length&&out.length<len;i++){buf=(buf<<8)|bytes[i];bits+=8;while(bits>=5&&out.length<len){out+=AL[(buf>>>(bits-5))&31];bits-=5}}return out}
+function norm(s){return String(s||'').toUpperCase().replace(/[\s\-_.]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1').replace(/U/g,'V')}
+function mask(tag){var h=hmac(utf8('zw-mask|v1|'+tag));return(((h[0]<<24)|(h[1]<<16)|(h[2]<<8)|h[3])>>>7)}
+function keyFor(n){var tag=b32(hmac(utf8('zw-key|v1|'+n)),7),s=(n^mask(tag))>>>0,t='';for(var i=4;i>=0;i--)t+=AL[(s>>>(5*i))&31];var k=tag+t;return'ZW-'+k.slice(0,4)+'-'+k.slice(4,8)+'-'+k.slice(8)}
+// Series 2 (the unlimited one): 2^40 keys, 8-char tag + 8-char masked number. Numbers go past 32 bits, so the XOR is done in two halves.
+function mask2(tag){var h=hmac(utf8('zw-mask|v2|'+tag));return[h[0],((h[1]<<24)|(h[2]<<16)|(h[3]<<8)|h[4])>>>0]}
+function xor40(s,m){return(Math.floor(s/T32)^m[0])*T32+(((s%T32)^m[1])>>>0)}
+function keyFor2(n){var tag=b32(hmac(utf8('zw-key|v2|'+n)),8),s=xor40(n,mask2(tag)),t='';for(var i=7;i>=0;i--)t+=AL[Math.floor(s/Math.pow(32,i))%32];return'ZW-'+(tag+t).match(/.{4}/g).join('-')}
+function bare(k){k=norm(k);return /^ZW/.test(k)&&(k.length===10||k.length===14||k.length===18)?k.slice(2):k}
+function pool2Index(k){k=bare(k);if(!/^[0-9A-HJKMNP-TV-Z]{16}$/.test(k))return -1;var tag=k.slice(0,8),s=0;for(var i=8;i<16;i++)s=s*32+AL.indexOf(k[i]);var n=xor40(s,mask2(tag));return b32(hmac(utf8('zw-key|v2|'+n)),8)===tag?n:-1}
+function uk(e){return(e.v===2?'2:':'')+e.n}
+function validEntry(e){return e.t==='code'||(e.v===2?pool2Index(e.k)===e.n:poolIndex(e.k)===e.n)}
+function poolIndex(k){k=norm(k).replace(/^ZW(?=.{12}$)/,'');if(!/^[0-9A-HJKMNP-TV-Z]{12}$/.test(k))return -1;var tag=k.slice(0,7),s=0;for(var i=7;i<12;i++)s=s*32+AL.indexOf(k[i]);var n=(s^mask(tag))>>>0;return n<POOL&&b32(hmac(utf8('zw-key|v1|'+n)),7)===tag?n:-1}
+function unlockFor(phone){var c=b32(hmac(utf8('zw-unlock|v1|'+phone)),10);return c.slice(0,5)+'-'+c.slice(5)}
+// ---- storage ----
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){toast('Could not save. Is the phone full?');return false}}
+var log=load(LOGK,[]),tpl=load(TPLK,{key:DEF.key,code:DEF.code}),used={};
+function reindex(){used={};log.forEach(function(e){if(e.t==='key')used[uk(e)]=e})}reindex();
+function fmt(n){return Number(n).toLocaleString('en-US')}
+function stats(){var keys=Object.keys(used).length,codes=log.filter(function(e){return e.t==='code'}).length;$('stSent').textContent=fmt(keys);$('stCodes').textContent=fmt(codes)}
+var tt;function toast(t){var n=$('toast');n.textContent=t;n.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){n.classList.remove('show')},3200)}
+function say(id,t,good){var n=$(id);n.textContent=t||'';n.className='msg'+(t?(good?' good':' bad'):'')}
+function ask(q,yes){$('askQ').textContent=q;$('ask').classList.remove('hide');$('askYes').onclick=function(){$('ask').classList.add('hide');yes()};$('askNo').onclick=function(){$('ask').classList.add('hide')}}
+// ---- navigation ----
+Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){b.onclick=function(){go(b.getAttribute('data-v'))}});
+function go(v){['send','code','log','more'].forEach(function(x){$('v-'+x).classList.toggle('hide',x!==v)});
+Array.prototype.forEach.call(document.querySelectorAll('nav button'),function(b){if(b.getAttribute('data-v')===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+if(v==='log')drawLog();window.scrollTo(0,0)}
+// ---- sending ----
+function textFor(e){return(e.t==='key'?tpl.key:tpl.code).replace(/\{key\}/g,e.k).replace(/\{name\}/g,e.name||'there').replace(/Hi there,/,'Hi,')}
+function digits(p){p=String(p||'').replace(/[^\d+]/g,'');return p}
+function waUrl(e){var p=digits(e.phone).replace(/^\+/,'').replace(/^00/,'');return'https://wa.me/'+(p&&p.length>=9&&!/^0/.test(p)?p:'')+'?text='+encodeURIComponent(textFor(e))}
+function smsUrl(e){return'sms:'+digits(e.phone)+(/iP(hone|ad|od)/.test(navigator.userAgent)?'&':'?')+'body='+encodeURIComponent(textFor(e))}
+// WhatsApp/SMS are real links (the only kind that opens from every app and preview); the Android app hands them to the phone.
+function follow(ev,a,e,how){if(!e){ev.preventDefault();return}var url=how==='WhatsApp'?waUrl(e):smsUrl(e);a.href=url;mark(e,how);
+if(A&&A.openExternal){ev.preventDefault();A.openExternal(url)}
+if(how==='WhatsApp'&&/^0/.test(digits(e.phone)))toast('Tip: add the country code (e.g. +260) so WhatsApp opens the right chat.');else toast(how==='SMS'?'If SMS does not open here, use Copy message.':'Opening WhatsApp…')}
+function copy(e){var t=textFor(e);function ok(){toast('Message copied. Paste it to the buyer.')}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fallback(t);ok()})}else{fallback(t);ok()}}
+function fallback(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(x){}a.remove()}
+function share(e){var t=textFor(e);if(A&&A.shareText){A.shareText('ZedWise licence',t);return}if(navigator.share){navigator.share({text:t}).catch(function(x){if(!x||x.name!=='AbortError')copy(e)});return}copy(e)}
+function mark(e,how){e.via=e.via||[];if(e.via.indexOf(how)<0)e.via.push(how);persist(e)}
+function wire(prefix,get){$(prefix+'Wa').onclick=function(ev){follow(ev,this,get(),'WhatsApp')};$(prefix+'Sms').onclick=function(ev){follow(ev,this,get(),'SMS')};
+$(prefix+'Copy').onclick=function(){var e=get();if(e){mark(e,'copied');copy(e)}};$(prefix+'Share').onclick=function(){var e=get();if(e){mark(e,'shared');share(e)}}}
+function rnd(){var r=new Uint32Array(2);crypto.getRandomValues(r);return(r[0]&255)*T32+r[1]}
+var cur=null,curCode=null;
+$('getKey').onclick=function(){var name=$('buyer').value.trim(),phone=$('phone').value.trim();
+if(!name){say('sendMsg','Type the buyer\'s name first, so you know who got which key.');$('buyer').focus();return}
+var n,tries=0;do{n=rnd();tries++}while(used['2:'+n]&&tries<1000);if(used['2:'+n]){say('sendMsg','Could not find a free key. Try again.');return}
+var e={t:'key',v:2,n:n,k:keyFor2(n),name:name,phone:phone,at:Date.now()};if(pool2Index(e.k)!==n){say('sendMsg','Key check failed. Please try again.');return}
+log.unshift(e);used[uk(e)]=e;if(!save(LOGK,log)){log.shift();delete used[uk(e)];return}remote(e);cur=e;
+$('keyText').textContent=e.k;$('keyNum').textContent='New key for '+name;$('keyOut').classList.remove('hide');say('sendMsg','Saved in the sent log. Now send it with WhatsApp, SMS or Copy.',true);stats()};
+$('buyer').oninput=$('phone').oninput=function(){if(cur){$('keyOut').classList.add('hide');cur=null;say('sendMsg','')}};
+wire('k',function(){return cur});
+$('getCode').onclick=function(){var id=norm($('phoneId').value),name=$('cBuyer').value.trim();
+if(!/^[0-9A-HJKMNP-TV-Z]{8}$/.test(id)){say('codeMsg','The Phone ID has 8 letters and numbers, like 7KQ2-9M4X.');return}
+if(!name){say('codeMsg','Type the buyer\'s name first.');$('cBuyer').focus();return}
+var pid=id.slice(0,4)+'-'+id.slice(4),e=null;log.forEach(function(x){if(!e&&x.t==='code'&&x.pid===pid)e=x});
+if(!e){e={t:'code',pid:pid,k:unlockFor(id),name:name,phone:$('cPhone').value.trim(),at:Date.now()};log.unshift(e);persist(e)}
+else if(e.name!==name)say('codeMsg','');curCode=e;stats();
+$('codeText').textContent=e.k;$('codeFor').textContent='For Phone ID '+pid+' ('+e.name+')';$('codeOut').classList.remove('hide');
+say('codeMsg',e.at<Date.now()-2000?'You already made this code on '+new Date(e.at).toLocaleDateString()+' for '+e.name+'.':'Saved in the sent log. Now send it.',true)};
+$('phoneId').oninput=function(){$('codeOut').classList.add('hide');curCode=null;say('codeMsg','')};
+wire('c',function(){return curCode});
+// ---- log ----
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function drawLog(){var q=norm($('q').value),qq=$('q').value.trim().toLowerCase(),ul=$('log'),h='',shown=0;
+log.forEach(function(e,i){if(qq&&(e.name||'').toLowerCase().indexOf(qq)<0&&digits(e.phone).indexOf(digits(qq)||'~')<0&&norm(e.k).indexOf(q||'~')<0&&norm(e.pid||'').indexOf(q||'~')<0)return;
+if(shown++>=300)return;
+h+='<li><div><div class="who">'+esc(e.name||'(no name)')+(e.phone?' · '+esc(e.phone):'')+'</div><div class="when">'+new Date(e.at).toLocaleString()+(e.via&&e.via.length?' · sent by '+esc(e.via.join(', ')):' · not sent yet')+'</div></div>'+
+'<span class="tag'+(e.t==='code'?' code':'')+'">'+(e.t==='key'?(e.v===2?'Key':'Key #'+fmt(e.n+1)):'Phone '+esc(e.pid))+'</span><div class="kk">'+esc(e.k)+'</div>'+
+'<div style="grid-column:1/-1;display:flex;gap:6px;flex-wrap:wrap"><a class="btn small wa" href="#" target="_blank" rel="noopener" data-a="wa" data-i="'+i+'">WhatsApp</a><a class="btn small sms" href="#" target="_blank" rel="noopener" data-a="sms" data-i="'+i+'">SMS</a><button class="small alt" data-a="copy" data-i="'+i+'">Copy</button><button class="small danger" data-a="del" data-i="'+i+'">Remove</button></div></li>'});
+ul.innerHTML=h;$('logEmpty').textContent=log.length?(shown?(shown>300?'Showing the newest 300 of '+fmt(shown)+'. Search to find older ones.':''):'Nothing matches.'):'Nothing sent yet.'}
+$('q').oninput=drawLog;
+$('log').onclick=function(ev){var b=ev.target.closest('button,a');if(!b)return;var e=log[+b.getAttribute('data-i')],a=b.getAttribute('data-a');if(!e){ev.preventDefault();return}
+if(a==='wa')follow(ev,b,e,'WhatsApp');else if(a==='sms')follow(ev,b,e,'SMS');else if(a==='copy'){mark(e,'copied');copy(e)}
+else if(a==='del')ask('Remove this entry from the log? '+(e.t==='key'?'The key still works for whoever has it, and it could be picked again later.':'The code still works on that phone.'),function(){var j=log.indexOf(e);if(j>=0)log.splice(j,1);unpersist(e);reindex();stats();drawLog()});
+if(a!=='del')setTimeout(drawLog,300)};
+// ---- backup ----
+function stamp(){return new Date().toISOString().slice(0,10)}
+function download(name,content,type){if(A&&A.saveFile){A.saveFile(name,content,type);return}
+if(DL){DL.save({filename:name,data:new Blob([content])}).then(function(){toast('Saved '+name)},function(x){if(!x||x.code!=='declined')toast('This file could not be saved here.')});return}
+var u=URL.createObjectURL(new Blob([content],{type:type})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000)}
+function backup(){return JSON.stringify({app:'ZedWise Keys',v:1,saved:new Date().toISOString(),log:log,tpl:tpl})}
+$('bSave').onclick=function(){download('ZedWise-Keys-backup-'+stamp()+'.json',backup(),'application/json');say('bMsg','Backup saved. Keep it somewhere safe, like Google Drive.',true)};
+$('bShare').onclick=function(){var f='ZedWise-Keys-backup-'+stamp()+'.json',c=backup();
+if(A&&A.shareFile){A.shareFile(f,btoa(unescape(encodeURIComponent(c))),'application/json','ZedWise Keys backup');return}
+try{var file=new File([c],f,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[file]})){navigator.share({files:[file]}).catch(function(){});return}}catch(e){}download(f,c,'application/json')};
+$('bCsv').onclick=function(){var rows=[['Date','Type','Number or Phone ID','Key or code','Buyer','Phone','Sent by']];
+log.slice().reverse().forEach(function(e){rows.push([new Date(e.at).toLocaleString(),e.t==='key'?'Key':'Phone code',e.t==='key'?(e.v===2?'U':'')+(e.n+1):e.pid,e.k,e.name,e.phone,(e.via||[]).join(' ')])});
+download('ZedWise-Keys-log-'+stamp()+'.csv',rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return/[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')}).join('\r\n'),'text/csv')};
+$('bLoad').onclick=function(){$('bFile').click()};
+$('bFile').onchange=function(){var f=this.files[0];this.value='';if(!f)return;var r=new FileReader();r.onload=function(){var d;try{d=JSON.parse(r.result)}catch(x){}
+if(!d||d.app!=='ZedWise Keys'||!Array.isArray(d.log)){say('bMsg','That file is not a ZedWise Keys backup.');return}
+ask('Restore '+fmt(d.log.length)+' log entries? They are added to what is already here.',function(){var seen={};log.forEach(function(e){seen[e.t+'|'+e.k]=1});var added=0;
+d.log.forEach(function(e){if(e&&e.k&&!seen[e.t+'|'+e.k]&&validEntry(e)){log.push(e);seen[e.t+'|'+e.k]=1;added++}});
+log.sort(function(a,b){return b.at-a.at});if(d.tpl&&d.tpl.key)tpl=d.tpl;save(LOGK,log);saveTpl();log.forEach(remote);reindex();stats();fillTpl();say('bMsg','Restored '+fmt(added)+' entries.',true);drawLog()})};r.readAsText(f)};
+// ---- more ----
+$('chkBtn').onclick=function(){var v=$('chk').value,k=bare(v),n;
+if(k.length===16){n=pool2Index(k);if(n<0){say('chkMsg','Not a valid ZedWise key.');return}var e2=used['2:'+n];say('chkMsg','Valid key. '+(e2?'Sent to '+(e2.name||'?')+(e2.phone?' ('+e2.phone+')':'')+' on '+new Date(e2.at).toLocaleDateString()+'.':'Not in your sent log.'),true);return}
+if(k.length===12){n=poolIndex(k);if(n<0){say('chkMsg','Not a valid ZedWise key.');return}var e=used[n];say('chkMsg','Valid: older key #'+fmt(n+1)+'. '+(e?'Sent to '+(e.name||'?')+(e.phone?' ('+e.phone+')':'')+' on '+new Date(e.at).toLocaleDateString()+'.':'Not in your sent log.'),true);return}
+if(k.length===10){var hit=null;log.forEach(function(e){if(!hit&&e.t==='code'&&norm(e.k)===k)hit=e});say('chkMsg',hit?'Unlock code for Phone ID '+hit.pid+', sent to '+hit.name+'.':'Not in your sent log. (Unlock codes can only be checked against the log.)',!!hit);return}
+if(k.length===8){say('chkMsg','That looks like a Phone ID or an online key, not an offline key. For a Phone ID, use the Phone code tab.');return}
+say('chkMsg','A key looks like ZW-XXXX-XXXX-XXXX-XXXX.')};
+function fillTpl(){$('tplKey').value=tpl.key;$('tplCode').value=tpl.code}fillTpl();
+$('tplSave').onclick=function(){var a=$('tplKey').value,b=$('tplCode').value;if(a.indexOf('{key}')<0||b.indexOf('{key}')<0){say('tplMsg','Each message needs {key} somewhere in it.');return}tpl={key:a,code:b};saveTpl();say('tplMsg','Saved.',true)};
+$('tplReset').onclick=function(){tpl={key:DEF.key,code:DEF.code};saveTpl();fillTpl();say('tplMsg','Back to the default messages.',true)};
+$('exBtn').onclick=function(){var a=Math.floor(+$('exFrom').value),b=Math.floor(+$('exTo').value),btn=this;
+if(!(a>=1&&b<=POOL2&&b>=a)){say('exMsg','Choose numbers from 1 to 1,099,511,627,776, with "to" not smaller than "from".');return}
+if(b-a+1>1000000){say('exMsg','At most 1,000,000 keys per file. Export in parts.');return}
+btn.disabled=true;var out=[],n=a-1,t0=Date.now();
+(function step(){var end=Math.min(b,n+20000);for(;n<end;n++)out.push(keyFor2(n));say('exMsg','Making keys… '+fmt(n-a+1)+' of '+fmt(b-a+1),true);
+if(n<b){setTimeout(step,0);return}
+download('ZedWise-keys-'+a+'-to-'+b+'.txt',out.join('\n')+'\n','text/plain');btn.disabled=false;say('exMsg','Exported '+fmt(b-a+1)+' keys ('+Math.round((Date.now()-t0)/1000)+' s). Exporting does not mark them as sent.',true)})()};
+// ---- Account sync (only when opened as a Claude artifact): the log follows the owner to every device ----
+var DB=null,BASE='',DL=null,synced=false;
+function docId(e){return e.t==='key'?(e.v===2?'u':'k')+e.n:'c'+String(e.pid).replace(/-/g,'')}
+function plain(e){return{t:e.t,v:e.v===2?2:1,n:e.t==='key'?e.n:null,pid:e.pid||null,k:e.k,name:e.name||'',phone:e.phone||'',at:e.at,via:(e.via||[]).slice()}}
+function dbErr(){$('syncNote').textContent='Could not save to your account just now. It is kept on this device.'}
+function remote(e){if(DB)DB.doc(BASE+'/'+docId(e)).set(plain(e)).catch(dbErr)}
+function persist(e){save(LOGK,log);remote(e)}
+function unpersist(e){save(LOGK,log);if(DB)DB.doc(BASE+'/'+docId(e)).delete().catch(dbErr)}
+function saveTpl(){save(TPLK,tpl);if(DB)DB.doc(BASE+'/settings').set({key:tpl.key,code:tpl.code}).catch(dbErr)}
+function onSnap(snap){var got={},tp=null;snap.docs.forEach(function(d){var v=d.data();if(d.id==='settings')tp=v;else if(v&&v.k&&validEntry(v))got[d.id]=v});
+if(!synced){if(snap.metadata&&snap.metadata.fromCache)return;synced=true;
+log.forEach(function(e){var id=docId(e);if(!got[id]){got[id]=plain(e);remote(e)}});
+if(!tp&&(tpl.key!==DEF.key||tpl.code!==DEF.code))saveTpl()}
+log=Object.keys(got).map(function(k){var v=got[k],e={};for(var f in v)e[f]=Array.isArray(v[f])?v[f].slice():v[f];return e}).sort(function(a,b){return b.at-a.at});
+if(tp&&tp.key&&tp.code&&(tp.key!==tpl.key||tp.code!==tpl.code)){tpl={key:tp.key,code:tp.code};save(TPLK,tpl);fillTpl()}
+save(LOGK,log);reindex();stats();if(!$('v-log').classList.contains('hide'))drawLog();
+$('syncNote').textContent='Saved to your Claude account, so it shows on every device where you open this.'}
+function lockOut(){document.querySelector('main').innerHTML='<div class="card"><h2>This tool is private</h2><p>ZedWise Keys can only be used by its owner.</p></div>';document.querySelector('nav').remove()}
+if(window.claude&&window.claude.use){var cl=window.claude;
+cl.use('downloads').then(function(d){DL=d}).catch(function(){});
+Promise.all([cl.use('db'),cl.use('user')]).then(function(r){var db=r[0],u=r[1];if(!u)return;
+return u.isOwner().then(function(own){if(own===false){lockOut();return}if(!db)return;
+return u.id().then(function(id){if(!id)return;DB=db;BASE='data/users/'+id;
+db.collection(BASE).onSnapshot(onSnap,function(){DB=null;$('syncNote').textContent='Saved on this device only (your account could not be reached).'})})})}).catch(function(){})}
+stats();
+})();</script>
+</body></html>
